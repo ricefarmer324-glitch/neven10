@@ -1,0 +1,680 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#243044;--bg4:#2d3f58;
+  --t:#f1f5f9;--t2:#94a3b8;--t3:#64748b;
+  --blue:#38bdf8;--blue2:rgba(56,189,248,.13);--blue3:rgba(56,189,248,.22);
+  --teal:#2dd4bf;--teal2:rgba(45,212,191,.13);--teal3:rgba(45,212,191,.22);
+  --purple:#a78bfa;--purple2:rgba(167,139,250,.13);--purple3:rgba(167,139,250,.22);
+  --amber:#fbbf24;--amber2:rgba(251,191,36,.13);--amber3:rgba(251,191,36,.22);
+  --coral:#fb923c;--coral2:rgba(251,146,60,.13);--coral3:rgba(251,146,60,.22);
+  --bdr:#263347;--bdr2:#2d3f58;--r:12px;--rs:8px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);line-height:1.6;min-height:100vh}
+
+.hero{background:var(--bg2);border-bottom:1px solid var(--bdr2);padding:52px 28px 58px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-70px;right:-70px;width:280px;height:280px;border-radius:50%;background:rgba(56,189,248,.05);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-90px;left:-60px;width:250px;height:250px;border-radius:50%;background:rgba(167,139,250,.05);pointer-events:none}
+.chip{display:inline-block;padding:4px 14px;border-radius:100px;background:var(--blue2);border:1px solid var(--blue3);color:var(--blue);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(1.5rem,3.5vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero h1 span{color:var(--amber)}
+.hero p{font-size:.93rem;color:var(--t2);max-width:560px;margin:0 auto}
+
+.nav{display:flex;background:var(--bg2);border-bottom:1px solid var(--bdr2);padding:0 16px;overflow-x:auto;position:sticky;top:0;z-index:50}
+.nav::-webkit-scrollbar{display:none}
+.ntab{padding:13px 16px;font-size:12.5px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--t3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s,border-color .2s;font-family:'Inter',sans-serif}
+.ntab:hover{color:var(--t2)}
+.ntab.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+.wrap{max-width:880px;margin:0 auto;padding:36px 18px 72px}
+.sec{display:none}.sec.on{display:block}
+.sh{margin-bottom:28px}
+.sh h2{font-size:1.4rem;font-weight:700;color:var(--t);margin-bottom:5px}
+.sh p{font-size:.87rem;color:var(--t2)}
+
+.card{background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--r);padding:22px;margin-bottom:14px;transition:border-color .2s}
+.card:hover{border-color:var(--bdr2)}
+.card h4{font-size:.92rem;font-weight:600;color:var(--t);margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.ico{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+.ico.b{background:var(--blue2);color:var(--blue)}.ico.t{background:var(--teal2);color:var(--teal)}.ico.p{background:var(--purple2);color:var(--purple)}.ico.a{background:var(--amber2);color:var(--amber)}.ico.c{background:var(--coral2);color:var(--coral)}
+.card>.body,.card>p{font-size:.86rem;color:var(--t2);line-height:1.75}
+
+.ex{margin-top:12px;padding:12px 16px;background:var(--bg3);border-radius:var(--rs);font-size:.85rem;line-height:1.9;border-left:3px solid}
+.ex.b{border-left-color:var(--blue)}.ex.t{border-left-color:var(--teal)}.ex.p{border-left-color:var(--purple)}.ex.a{border-left-color:var(--amber)}.ex.c{border-left-color:var(--coral)}
+.hb{color:var(--blue);font-weight:600}.ht{color:var(--teal);font-weight:600}.hp{color:var(--purple);font-weight:600}.ha{color:var(--amber);font-weight:600}.hc{color:var(--coral);font-weight:600}
+.m{color:var(--t3);font-size:.79rem}
+
+.tip{border-radius:var(--r);padding:16px 20px;margin-bottom:18px;font-size:.86rem;color:var(--t2);line-height:1.7}
+.tip.b{background:var(--blue2);border:1px solid var(--blue3)}.tip.b strong{color:var(--blue)}
+.tip.a{background:var(--amber2);border:1px solid var(--amber3)}.tip.a strong{color:var(--amber)}
+.tip.p{background:var(--purple2);border:1px solid var(--purple3)}.tip.p strong{color:var(--purple)}
+.tip.t{background:var(--teal2);border:1px solid var(--teal3)}.tip.t strong{color:var(--teal)}
+.tip.c{background:var(--coral2);border:1px solid var(--coral3)}.tip.c strong{color:var(--coral)}
+
+.pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:.67rem;font-weight:600;letter-spacing:.5px;vertical-align:middle;margin-left:6px}
+.pb{background:var(--blue2);color:var(--blue);border:1px solid var(--blue3)}
+.pt{background:var(--teal2);color:var(--teal);border:1px solid var(--teal3)}
+.pp{background:var(--purple2);color:var(--purple);border:1px solid var(--purple3)}
+.pa{background:var(--amber2);color:var(--amber);border:1px solid var(--amber3)}
+.pc{background:var(--coral2);color:var(--coral);border:1px solid var(--coral3)}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+
+/* Side-by-side hero cards */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:580px){.duel{grid-template-columns:1fr}}
+.duel-card{border-radius:var(--r);padding:22px;border:1px solid}
+.duel-card.imp{background:linear-gradient(135deg,#0c1f38,#0f2d4a);border-color:#1a4a7a}
+.duel-card.fut{background:linear-gradient(135deg,#1a0e2e,#24144a);border-color:#3d2080}
+.duel-card .dtag{font-size:.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.duel-card.imp .dtag{color:var(--blue)}.duel-card.fut .dtag{color:var(--purple)}
+.duel-card h3{font-size:1rem;font-weight:700;color:var(--t);margin-bottom:6px}
+.duel-card .desc{font-size:.79rem;color:var(--t2);line-height:1.55;margin-bottom:12px}
+.duel-card .sample{font-size:.92rem;font-weight:600;font-style:italic}
+.duel-card.imp .sample{color:var(--blue)}.duel-card.fut .sample{color:var(--purple)}
+.duel-card .samp-en{font-size:.75rem;color:var(--t3);margin-top:3px}
+
+/* Conjugation tables */
+.verb-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.vbtn{padding:7px 16px;border-radius:100px;border:1px solid var(--bdr2);background:transparent;font-family:'Inter',sans-serif;font-size:.82rem;cursor:pointer;color:var(--t2);transition:all .18s;font-weight:500}
+.vbtn:hover{border-color:var(--blue);color:var(--blue)}
+.vbtn.on{background:var(--blue2);color:var(--blue);border-color:var(--blue)}
+
+.ctable-wrap{border-radius:var(--r);overflow:hidden;border:1px solid var(--bdr2);margin-bottom:14px}
+.ctable{width:100%;border-collapse:collapse;font-size:.86rem}
+.ctable th{font-size:.69rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--bdr2);background:var(--bg3)}
+.ctable td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2)}
+.ctable tr:last-child td{border-bottom:none}
+.ctable tr:hover td{background:var(--bg3)}
+.ctable .pr{color:var(--t3);font-size:.81rem}
+.ctable .fi{color:var(--blue);font-weight:600}
+.ctable .ff{color:var(--purple);font-weight:600}
+.ctable .w{color:var(--t);font-weight:600}
+
+/* Stem derivation box */
+.stem-box{background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.stem-box h4{font-size:.86rem;font-weight:600;color:var(--t);margin-bottom:12px}
+.stem-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sp{padding:6px 13px;border-radius:var(--rs);font-size:.82rem;font-weight:600}
+.sp-i{background:var(--blue2);color:var(--blue);border:1px solid var(--blue3)}
+.sp-a{background:var(--amber2);color:var(--amber);border:1px solid var(--amber3)}
+.sp-p{background:var(--purple2);color:var(--purple);border:1px solid var(--purple3)}
+.sp-g{background:var(--bg3);color:var(--t2);border:1px solid var(--bdr2)}
+.sp-t{background:var(--teal2);color:var(--teal);border:1px solid var(--teal3)}
+.arr{color:var(--t3);font-weight:600}
+.stem-note{font-size:.75rem;color:var(--t3);margin-top:6px}
+
+/* Endings reference */
+.endings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:500px){.endings-grid{grid-template-columns:1fr}}
+.end-card{border-radius:var(--r);padding:18px;border:1px solid}
+.end-card.imp{background:#081f38;border-color:#1a4a7a}
+.end-card.fut{background:#130d2a;border-color:#2d1e6b}
+.end-card .el{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.end-card.imp .el{color:var(--blue)}.end-card.fut .el{color:var(--purple)}
+.end-card ul{list-style:none;font-size:.84rem}
+.end-card ul li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.end-card ul li:last-child{border:none}
+.end-card ul li span:first-child{color:var(--t3);font-size:.78rem;display:inline-block;width:80px}
+
+/* Timeline */
+.timeline{position:relative;padding:28px 24px 14px;margin-bottom:18px;background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--r)}
+.tl-line{position:absolute;left:24px;right:24px;top:48px;height:2px;background:var(--bdr2)}
+.tl-now{position:absolute;right:24px;top:26px;font-size:.68rem;color:var(--t3);font-weight:600}
+.tl-past{position:absolute;left:24px;top:26px;font-size:.68rem;color:var(--t3);font-weight:600}
+.tl-future{position:absolute;right:24px;top:26px;font-size:.68rem;color:var(--purple);font-weight:600}
+.tl-events{display:flex;justify-content:space-around;margin-top:44px;gap:6px}
+.tl-event{text-align:center;flex:1;min-width:0}
+.tl-dot{width:14px;height:14px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--bg)}
+.tl-dot.b{background:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.tl-dot.p{background:var(--purple);box-shadow:0 0 0 3px var(--purple2)}
+.tl-dot.a{background:var(--amber);box-shadow:0 0 0 3px var(--amber2)}
+.tl-event .lbl{font-size:.7rem;font-weight:600;margin-bottom:2px}
+.tl-event .lbl.b{color:var(--blue)}.tl-event .lbl.p{color:var(--purple)}.tl-event .lbl.a{color:var(--amber)}
+.tl-event .desc{font-size:.66rem;color:var(--t3);line-height:1.4}
+
+/* Usage contexts */
+.ctx-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px}
+.ctx-num{width:28px;height:28px;border-radius:50%;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid}
+.ctx-num.b{background:var(--blue2);color:var(--blue);border-color:var(--blue3)}
+.ctx-num.p{background:var(--purple2);color:var(--purple);border-color:var(--purple3)}
+.ctx-body h5{font-size:.88rem;font-weight:600;color:var(--t);margin-bottom:4px}
+.ctx-body p{font-size:.83rem;color:var(--t2);line-height:1.65}
+
+/* Compare table */
+.cmp-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:18px}
+.cmp-table th{font-size:.69rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);text-align:left;padding:10px 12px;border-bottom:1px solid var(--bdr2);background:var(--bg3)}
+.cmp-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2);vertical-align:top;font-size:.82rem}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr:hover td{background:var(--bg3)}
+.cmp-table .w{color:var(--t);font-weight:600}
+.cmp-table .bi{color:var(--blue)}.cmp-table .pu{color:var(--purple)}
+
+/* Quiz */
+.qcard{background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--r);padding:26px;margin-bottom:14px}
+.qnum{font-size:.67rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.qq{font-size:.97rem;font-weight:600;color:var(--t);margin-bottom:4px}
+.qsub{font-size:.78rem;color:var(--t3);margin-bottom:18px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+@media(max-width:460px){.qopts{grid-template-columns:1fr}}
+.qo{padding:10px 14px;border-radius:var(--rs);border:1px solid var(--bdr2);background:var(--bg3);cursor:pointer;font-family:'Inter',sans-serif;font-size:.86rem;font-weight:500;color:var(--t2);transition:all .18s;text-align:left}
+.qo:hover:not([disabled]){border-color:var(--blue);color:var(--blue);background:rgba(56,189,248,.07)}
+.qo.ok{background:var(--teal2);border-color:var(--teal3);color:var(--teal)}
+.qo.no{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.3);color:#f87171}
+.qo[disabled]{cursor:default}
+.qfb{font-size:.83rem;padding:11px 15px;border-radius:var(--rs);display:none;line-height:1.6}
+.qfb.show{display:block}
+.qfb.ok{background:var(--teal2);border:1px solid var(--teal3);color:var(--teal)}
+.qfb.no{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);color:#f87171}
+.sbar{text-align:center;font-size:.84rem;color:var(--t2);margin-bottom:20px;padding:12px;background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--rs)}
+.sbar span{font-weight:700;color:var(--blue);font-size:1.05rem}
+hr{border:none;border-top:1px solid var(--bdr2);margin:28px 0}
+</style>
+
+<div class="hero">
+  <div class="chip">Spanish Grammar · Advanced</div>
+  <h1><em>Imperfecto de Subjuntivo</em><br><span>vs</span> Futuro de Subjuntivo</h1>
+  <p>Two of Spanish's most nuanced verb forms — one essential for everyday speech, one preserved in legal and literary texts. Learn both in full detail.</p>
+</div>
+
+<div class="nav" id="nav">
+  <button class="ntab active" data-sec="overview">Overview</button>
+  <button class="ntab" data-sec="imperfecto">Imperfecto Subj.</button>
+  <button class="ntab" data-sec="futuro">Futuro Subj.</button>
+  <button class="ntab" data-sec="conjugation">Conjugation</button>
+  <button class="ntab" data-sec="contrast">Side-by-Side</button>
+  <button class="ntab" data-sec="contexts">Real Contexts</button>
+  <button class="ntab" data-sec="quiz">Quiz</button>
+</div>
+
+<div class="wrap">
+
+<!-- OVERVIEW -->
+<div id="overview" class="sec on">
+  <div class="sh"><h2>Two past-rooted subjunctives</h2><p>Both forms originate from the same Latin preterite stem — but they diverged centuries ago in meaning, register, and frequency.</p></div>
+
+  <div class="duel">
+    <div class="duel-card imp">
+      <div class="dtag">Imperfecto de Subjuntivo</div>
+      <h3>yo hablara / hablase</h3>
+      <div class="desc">The everyday workhorse. Used constantly in modern Spanish to express hypothetical, desired, or doubted past and present situations. Two equivalent forms (-ra and -se).</div>
+      <div class="sample">Si tuviera dinero, viajaría.</div>
+      <div class="samp-en">If I had money, I would travel.</div>
+    </div>
+    <div class="duel-card fut">
+      <div class="dtag">Futuro de Subjuntivo</div>
+      <h3>yo hablare</h3>
+      <div class="desc">An archaic form almost extinct in spoken Spanish. Now found only in legal documents, proverbs, the Bible, and deliberately formal literary writing. Once used for future contingencies.</div>
+      <div class="sample">Quien hablare, será sancionado.</div>
+      <div class="samp-en">Whoever speaks, will be sanctioned.</div>
+    </div>
+  </div>
+
+  <div class="tip b"><strong>The most important fact:</strong> The imperfecto de subjuntivo is one of the most used tenses in all of Spanish — you need it every day for si-clauses, polite requests, past WEIRDO triggers, and more. The futuro de subjuntivo is virtually dead in spoken Spanish and you will likely never need to produce it — but you must be able to recognize it when reading laws, proverbs, or classic literature.</div>
+
+  <div class="g2">
+    <div class="card">
+      <h4><span class="ico b">F</span> Frequency in modern Spanish</h4>
+      <p class="body">Imperfecto subj.: used in every conversation. Native speakers use it daily without thinking. Futuro subj.: essentially zero frequency in speech. Even educated native speakers rarely use it orally. It survives in frozen phrases and formal written registers only.</p>
+    </div>
+    <div class="card">
+      <h4><span class="ico p">O</span> Common origin</h4>
+      <p class="body">Both forms derive from the Latin pluperfect subjunctive and share the same preterite stem. The imperfecto adds -ra or -se endings; the futuro adds -re endings. Historically, they were distinct tenses serving different functions.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico a">C</span> The -ra vs -se distinction (imperfecto only)</h4>
+    <p class="body">The imperfecto de subjuntivo has two completely equivalent sets of endings: the <strong>-ra form</strong> (hablara) and the <strong>-se form</strong> (hablase). Both are grammatically identical and interchangeable in all contexts. The -ra form is more common in Latin America and in everyday speech everywhere; the -se form is more common in Spain and in literary writing.</p>
+    <div class="ex a">
+      <span class="ha">hablara</span> = <span class="ha">hablase</span> — Quería que <span class="ha">hablara / hablase</span> contigo. <span class="m">// identical meaning</span><br>
+      <span class="ha">tuviera</span> = <span class="ha">tuviese</span> — Si <span class="ha">tuviera / tuviese</span> tiempo... <span class="m">// both correct</span>
+    </div>
+  </div>
+</div>
+
+<!-- IMPERFECTO -->
+<div id="imperfecto" class="sec">
+  <div class="sh"><h2>El Pretérito Imperfecto de Subjuntivo</h2><p>The most important subjunctive tense for intermediate and advanced learners — essential for past WEIRDO contexts, si-clauses, and polite requests.</p></div>
+
+  <div class="tip b"><strong>When to use it:</strong> The imperfecto de subjuntivo is required when a WEIRDO trigger verb appears in the <span class="hb">past or conditional</span>, OR when constructing a hypothetical si-clause referring to the present or past. It corresponds to "would do," "if [someone] did," or "that [someone] had done."</div>
+
+  <div class="card">
+    <h4><span class="ico b">1</span> Past WEIRDO triggers — the sequence of tenses rule</h4>
+    <p class="body">When the main clause trigger is in the preterite, imperfect, or conditional, the subordinate clause requires the imperfect subjunctive. This is the "sequence of tenses" (concordancia de tiempos): past main → imperfect subjunctive.</p>
+    <div class="ex b">
+      <strong style="color:var(--t)">Preterite trigger:</strong><br>
+      Le pedí que <span class="hb">hablara</span> más despacio. <span class="m">// I asked him to speak more slowly.</span><br>
+      Quise que <span class="hb">vinieras</span> conmigo. <span class="m">// I wanted you to come with me.</span><br><br>
+      <strong style="color:var(--t)">Imperfect trigger:</strong><br>
+      Quería que <span class="hb">estudiaras</span> más. <span class="m">// She wanted you to study more.</span><br>
+      Era importante que <span class="hb">llegáramos</span> a tiempo. <span class="m">// It was important that we arrive on time.</span><br><br>
+      <strong style="color:var(--t)">Conditional trigger:</strong><br>
+      Sería bueno que <span class="hb">descansaras</span>. <span class="m">// It would be good for you to rest.</span><br>
+      Me gustaría que <span class="hb">vinieras</span> a la fiesta. <span class="m">// I would like you to come to the party.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico b">2</span> Hypothetical si-clauses (present/ongoing)</h4>
+    <p class="body">The most famous use. When constructing an "if" sentence that describes a currently unreal, hypothetical, or contrary-to-fact situation, use: <strong>si + imperfecto subj. + conditional</strong>. The "if" part is what's not true now; the result is what would happen.</p>
+    <div class="ex b">
+      Si <span class="hb">tuviera</span> dinero, <span class="hb">viajaría</span> por el mundo. <span class="m">// If I had money (I don't), I would travel the world.</span><br>
+      Si <span class="hb">supiera</span> la respuesta, te la <span class="hb">diría</span>. <span class="m">// If I knew the answer (I don't), I'd tell you.</span><br>
+      Si <span class="hb">fuera</span> presidente, <span class="hb">cambiaría</span> muchas cosas. <span class="m">// If I were president (I'm not), I'd change many things.</span><br>
+      Si <span class="hb">pudiera</span> volar, <span class="hb">iría</span> a verte ahora. <span class="m">// If I could fly (I can't), I'd go see you now.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico b">3</span> Polite requests — quisiera, pudiera, debiera</h4>
+    <p class="body">The imperfecto subjunctive of certain verbs (querer, poder, deber) is used alone as an ultra-polite alternative to the present indicative or conditional. This is extremely common in formal contexts, restaurants, and customer service.</p>
+    <div class="ex b">
+      <span class="hb">Quisiera</span> reservar una mesa para dos. <span class="m">// I would like to book a table for two.</span><br>
+      <span class="hb">Quisiera</span> hablar con el director, por favor. <span class="m">// I would like to speak with the director.</span><br>
+      <span class="hb">Pudiera</span> usted ayudarme con esto. <span class="m">// Could you help me with this? (very formal)</span><br>
+      <span class="hb">Debiera</span> usted considerar esta propuesta. <span class="m">// You should consider this proposal.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico b">4</span> Ojalá with imperfecto — unlikely present wishes</h4>
+    <p class="body">Ojalá + imperfecto subjuntivo expresses a wish about the present that the speaker considers unlikely or contrary to current reality — "I wish [something were the case right now]."</p>
+    <div class="ex b">
+      <span class="hb">Ojalá</span> <span class="hb">tuviera</span> más tiempo. <span class="m">// I wish I had more time. (I don't)</span><br>
+      <span class="hb">Ojalá</span> <span class="hb">pudiera</span> ayudarte. <span class="m">// I wish I could help you. (I can't)</span><br>
+      <span class="hb">Ojalá</span> <span class="hb">fuera</span> verano. <span class="m">// I wish it were summer. (it isn't)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico b">5</span> Relative clauses after indefinite antecedents in the past</h4>
+    <p class="body">When searching for something unknown in a past context, or expressing that nothing with certain qualities existed, the imperfecto subjunctive appears in the relative clause.</p>
+    <div class="ex b">
+      Buscaba a alguien que <span class="hb">hablara</span> chino. <span class="m">// I was looking for someone who spoke Chinese. (not found yet)</span><br>
+      No había nadie que <span class="hb">supiera</span> la respuesta. <span class="m">// There was nobody who knew the answer.</span><br>
+      Quería un coche que <span class="hb">fuera</span> económico. <span class="m">// I wanted a car that was economical.</span>
+    </div>
+  </div>
+</div>
+
+<!-- FUTURO -->
+<div id="futuro" class="sec">
+  <div class="sh"><h2>El Futuro de Subjuntivo</h2><p>An archaic tense — historically important, almost extinct in modern speech, but still alive in specific written registers.</p></div>
+
+  <div class="tip p"><strong>Reality check:</strong> The futuro de subjuntivo (yo hablare, tú hablares, él hablare...) is <span class="hp">not used in modern conversational Spanish</span>. Native speakers have entirely replaced it with the present subjunctive or indicative in everyday speech. You need to learn it to (a) read legal documents, (b) understand proverbs and the Bible, and (c) read pre-20th century literature. You will almost never need to produce it.</div>
+
+  <div class="card">
+    <h4><span class="ico p">H</span> Historical background</h4>
+    <p class="body">The futuro de subjuntivo was a fully productive tense in Old Spanish and Classical Spanish (15th–17th centuries). It expressed contingent future conditions — "if/when X happens (in the future), Y follows." Over the 18th and 19th centuries it was progressively replaced by the present subjunctive in "when" clauses and the present indicative in "if" clauses. By the 20th century it had retreated to formal written registers where it remains today.</p>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico p">1</span> Legal and official documents</h4>
+    <p class="body">The futuro de subjuntivo is the standard form in Spanish legal writing — laws, contracts, regulations, and official codes. When you read a law or contract in Spanish, you will encounter it constantly. This is its primary living habitat.</p>
+    <div class="ex p">
+      El que <span class="hp">cometiere</span> este delito será castigado. <span class="m">// Whoever commits this crime will be punished.</span><br>
+      Si el contratante no <span class="hp">cumpliere</span> sus obligaciones... <span class="m">// If the contracting party fails to fulfill its obligations...</span><br>
+      Cuando <span class="hp">procediere</span> la devolución, se efectuará en 30 días. <span class="m">// When the return is appropriate, it will be made within 30 days.</span><br>
+      Todo ciudadano que así lo <span class="hp">solicitare</span> tendrá derecho a... <span class="m">// Any citizen who so requests shall have the right to...</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico p">2</span> Proverbs and fixed expressions</h4>
+    <p class="body">Many Spanish proverbs were coined when the futuro de subjuntivo was the natural choice for contingent future conditions. These phrases are frozen in their historical form and are recognized by all native speakers even if they no longer produce the tense actively.</p>
+    <div class="ex p">
+      A donde <span class="hp">fueres</span>, haz lo que <span class="hp">vieres</span>. <span class="m">// Wherever you go, do as you see. (When in Rome...)</span><br>
+      El que <span class="hp">tenga</span>... wait: proverb form: Quien bien te <span class="hp">quisiere</span>, te hará llorar. <span class="m">// One who truly loves you will make you cry.</span><br>
+      Sea lo que <span class="hp">fuere</span>. <span class="m">// Be that as it may. / Whatever it may be.</span><br>
+      Venga lo que <span class="hp">viniere</span>. <span class="m">// Come what may.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico p">3</span> Biblical and religious texts</h4>
+    <p class="body">Spanish translations of the Bible, particularly the Reina-Valera version, are filled with the futuro de subjuntivo. It gives Biblical Spanish its distinctive solemn register.</p>
+    <div class="ex p">
+      El que <span class="hp">tenga</span>... <span class="m">(modern)</span> → El que <span class="hp">tuviere</span> oídos para oír, oiga. <span class="m">// Let him who has ears to hear, hear.</span><br>
+      Si <span class="hp">permaneciere</span> en mi palabra... <span class="m">// If he remains in my word...</span><br>
+      Bienaventurado el que <span class="hp">leyere</span>... <span class="m">// Blessed is he who reads...</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico p">4</span> Literary and deliberately archaic writing</h4>
+    <p class="body">Some writers use the futuro de subjuntivo deliberately to achieve a formal, elevated, or archaic tone. It appears in historical novels, political speeches aimed at grandeur, and official proclamations.</p>
+    <div class="ex p">
+      Si <span class="hp">alcanzare</span> la victoria... <span class="m">// If he achieves victory... (elevated political register)</span><br>
+      El que así lo <span class="hp">hiciere</span>, será recordado. <span class="m">// He who does so will be remembered.</span><br>
+      Donde no <span class="hp">hubiere</span> justicia, habrá caos. <span class="m">// Where there is no justice, there will be chaos.</span>
+    </div>
+  </div>
+
+  <div class="tip a"><strong>Modern equivalents:</strong> In everyday speech, the futuro de subjuntivo is replaced by: (1) <span class="ha">present subjunctive</span> in "when" clauses about the future — "cuando llegues" instead of "cuando llegares"; (2) <span class="ha">present indicative</span> in open "if" clauses — "si tienes tiempo" instead of "si tuvieres tiempo."</div>
+</div>
+
+<!-- CONJUGATION -->
+<div id="conjugation" class="sec">
+  <div class="sh"><h2>Full conjugation guide</h2><p>Stems, endings, irregulars — everything you need to form both tenses correctly.</p></div>
+
+  <div class="stem-box">
+    <h4>The shared stem — from the preterite third person plural</h4>
+    <div class="stem-flow">
+      <span class="sp sp-g">ellos form (preterite)</span>
+      <span class="arr">→</span>
+      <span class="sp sp-a">drop -ron</span>
+      <span class="arr">=</span>
+      <span class="sp sp-i">imperfecto subj. stem</span>
+      <span class="arr">AND</span>
+      <span class="sp sp-p">futuro subj. stem</span>
+    </div>
+    <div class="stem-note">This rule works for ALL verbs — regular and irregular. The ellos preterite form always gives you the stem for both tenses. If you know the preterite, you automatically know the subjunctive stems.</div>
+    <div class="ex b" style="margin-top:10px">
+      hablar: hablaron → <span class="hb">habla-</span> (stem)<br>
+      comer: comieron → <span class="hb">comie-</span> (stem)<br>
+      tener: tuvieron → <span class="hb">tuvie-</span> (stem — note irregularity carried from preterite)<br>
+      ser/ir: fueron → <span class="hb">fue-</span> (stem — same for both verbs!)
+    </div>
+  </div>
+
+  <div class="endings-grid">
+    <div class="end-card imp">
+      <div class="el">Imperfecto endings (-ra)</div>
+      <ul>
+        <li><span>yo</span> <strong style="color:var(--blue)">-ra</strong></li>
+        <li><span>tú</span> <strong style="color:var(--blue)">-ras</strong></li>
+        <li><span>él/ella</span> <strong style="color:var(--blue)">-ra</strong></li>
+        <li><span>nosotros</span> <strong style="color:var(--blue)">-ramos</strong> ⚠️ accent</li>
+        <li><span>vosotros</span> <strong style="color:var(--blue)">-rais</strong></li>
+        <li><span>ellos</span> <strong style="color:var(--blue)">-ran</strong></li>
+      </ul>
+    </div>
+    <div class="end-card imp" style="background:#072030;border-color:#0f5049">
+      <div class="el" style="color:var(--teal)">Imperfecto endings (-se)</div>
+      <ul>
+        <li><span>yo</span> <strong style="color:var(--teal)">-se</strong></li>
+        <li><span>tú</span> <strong style="color:var(--teal)">-ses</strong></li>
+        <li><span>él/ella</span> <strong style="color:var(--teal)">-se</strong></li>
+        <li><span>nosotros</span> <strong style="color:var(--teal)">-semos</strong> ⚠️ accent</li>
+        <li><span>vosotros</span> <strong style="color:var(--teal)">-seis</strong></li>
+        <li><span>ellos</span> <strong style="color:var(--teal)">-sen</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="endings-grid">
+    <div class="end-card fut">
+      <div class="el">Futuro endings</div>
+      <ul>
+        <li><span>yo</span> <strong style="color:var(--purple)">-re</strong></li>
+        <li><span>tú</span> <strong style="color:var(--purple)">-res</strong></li>
+        <li><span>él/ella</span> <strong style="color:var(--purple)">-re</strong></li>
+        <li><span>nosotros</span> <strong style="color:var(--purple)">-remos</strong> ⚠️ accent</li>
+        <li><span>vosotros</span> <strong style="color:var(--purple)">-reis</strong></li>
+        <li><span>ellos</span> <strong style="color:var(--purple)">-ren</strong></li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:0;border:1px solid var(--purple3)">
+      <h4 style="font-size:.82rem">⚠️ Accent on nosotros forms</h4>
+      <p class="body" style="font-size:.81rem">All nosotros forms in both the imperfecto (-ra and -se) and futuro subjunctive carry a written accent on the vowel before the ending: hablá<strong>ra</strong>mos, hablá<strong>se</strong>mos, hablá<strong>re</strong>mos. Without this accent, the words would look like different forms.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h4><span class="ico b">V</span> Verb conjugation explorer</h4>
+    <div class="verb-row" id="vbtns"></div>
+    <div id="ctbl"></div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico a">I</span> Key irregular stems (from preterite — same rule)</h4>
+    <div class="ctable-wrap" style="margin-top:10px">
+      <table class="ctable">
+        <tr><th>Verb</th><th>Preterite ellos</th><th>Stem</th><th>Imperfecto (-ra)</th><th>Futuro (-re)</th></tr>
+        <tr><td class="w">ser / ir</td><td>fueron</td><td class="ha">fue-</td><td class="fi">fuera</td><td class="ff">fuere</td></tr>
+        <tr><td class="w">tener</td><td>tuvieron</td><td class="ha">tuvie-</td><td class="fi">tuviera</td><td class="ff">tuviere</td></tr>
+        <tr><td class="w">estar</td><td>estuvieron</td><td class="ha">estuvie-</td><td class="fi">estuviera</td><td class="ff">estuviere</td></tr>
+        <tr><td class="w">haber</td><td>hubieron</td><td class="ha">hubie-</td><td class="fi">hubiera</td><td class="ff">hubiere</td></tr>
+        <tr><td class="w">hacer</td><td>hicieron</td><td class="ha">hicie-</td><td class="fi">hiciera</td><td class="ff">hiciere</td></tr>
+        <tr><td class="w">poder</td><td>pudieron</td><td class="ha">pudie-</td><td class="fi">pudiera</td><td class="ff">pudiere</td></tr>
+        <tr><td class="w">saber</td><td>supieron</td><td class="ha">supie-</td><td class="fi">supiera</td><td class="ff">supiere</td></tr>
+        <tr><td class="w">decir</td><td>dijeron</td><td class="ha">dije-</td><td class="fi">dijera</td><td class="ff">dijere</td></tr>
+        <tr><td class="w">venir</td><td>vinieron</td><td class="ha">vinie-</td><td class="fi">viniera</td><td class="ff">viniere</td></tr>
+        <tr><td class="w">querer</td><td>quisieron</td><td class="ha">quisie-</td><td class="fi">quisiera</td><td class="ff">quisiere</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SIDE-BY-SIDE CONTRAST -->
+<div id="contrast" class="sec">
+  <div class="sh"><h2>Side-by-side contrast</h2><p>The same situations — showing when each tense was or is used, and what modern Spanish does instead of the futuro.</p></div>
+
+  <div class="tip b"><strong>The substitution principle:</strong> For every futuro de subjuntivo form, there is a modern equivalent. Learning the substitutions helps you both read archaic texts and understand why the modern forms are correct.</div>
+
+  <div class="ctable-wrap">
+    <table class="cmp-table">
+      <tr><th>Context</th><th style="color:var(--blue)">Imperfecto Subj.</th><th style="color:var(--purple)">Futuro Subj. (archaic)</th><th>Modern alternative to futuro</th></tr>
+      <tr>
+        <td class="w">Hypothetical si-clause (unreal)</td>
+        <td class="bi">Si tuviera tiempo, iría.</td>
+        <td class="pu">—</td>
+        <td class="m">No futuro equivalent — this is the imperfecto's domain only</td>
+      </tr>
+      <tr>
+        <td class="w">Open "when" clause (future)</td>
+        <td class="m">N/A</td>
+        <td class="pu">Cuando llegare, avísame.</td>
+        <td class="bi" style="color:var(--teal)">Cuando llegues, avísame. (present subj.)</td>
+      </tr>
+      <tr>
+        <td class="w">Open "if" clause (real condition)</td>
+        <td class="m">N/A</td>
+        <td class="pu">Si tuviere tiempo, iré.</td>
+        <td class="bi" style="color:var(--teal)">Si tengo tiempo, iré. (present indic.)</td>
+      </tr>
+      <tr>
+        <td class="w">Legal "whoever" clause</td>
+        <td class="m">N/A</td>
+        <td class="pu">El que cometiere...</td>
+        <td class="bi" style="color:var(--teal)">El que cometa... (present subj.) — but legal texts keep futuro</td>
+      </tr>
+      <tr>
+        <td class="w">Past WEIRDO trigger</td>
+        <td class="bi">Quería que vinieras.</td>
+        <td class="m">N/A</td>
+        <td class="m">Only imperfecto works here</td>
+      </tr>
+      <tr>
+        <td class="w">Polite request</td>
+        <td class="bi">Quisiera un café.</td>
+        <td class="m">N/A</td>
+        <td class="m">Only imperfecto works here</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico p">W</span> Why the futuro disappeared from speech</h4>
+    <p class="body">The futuro de subjuntivo was replaced gradually because the present subjunctive already covered future uncertain events in "when" clauses, and the imperfecto subjunctive covered hypothetical conditions far better. The futuro was redundant. Languages tend to eliminate redundant forms over time — the futuro lost its competition with more versatile forms. It survived only where conservative written language froze it in place.</p>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico b">R</span> Recognition exercise — which is which?</h4>
+    <div class="ex b">
+      "Ojalá <span class="hb">pudiera</span> ayudarte." → <span class="m">imperfecto de subjuntivo (everyday wish)</span><br>
+      "El que <span class="hp">pudiere</span> asistir, deberá inscribirse." → <span class="m">futuro de subjuntivo (legal text)</span><br>
+      "Venga lo que <span class="hp">viniere</span>." → <span class="m">futuro de subjuntivo (frozen proverb)</span><br>
+      "Me gustaría que <span class="hb">vinieras</span> mañana." → <span class="m">imperfecto de subjuntivo (polite desire)</span><br>
+      "Cuando <span class="hb">llegara</span>, llamó a la puerta." → <span class="m">imperfecto de subjuntivo (past sequence)</span><br>
+      "Si el deudor no <span class="hp">cumpliere</span>..." → <span class="m">futuro de subjuntivo (contract clause)</span>
+    </div>
+  </div>
+</div>
+
+<!-- REAL CONTEXTS -->
+<div id="contexts" class="sec">
+  <div class="sh"><h2>Real-world contexts in full</h2><p>Where you'll encounter each tense — with complete authentic-style examples.</p></div>
+
+  <div class="card">
+    <h4><span class="ico b">E</span> Imperfecto — daily conversation</h4>
+    <div class="ex b">
+      <strong style="color:var(--t)">Expressing wishes about the present:</strong><br>
+      Ojalá <span class="hb">estuvieras</span> aquí conmigo. <span class="m">// I wish you were here with me.</span><br>
+      Si <span class="hb">pudiera</span>, lo haría ahora mismo. <span class="m">// If I could, I'd do it right now.</span><br><br>
+      <strong style="color:var(--t)">Polite orders and requests:</strong><br>
+      El médico recomendó que <span class="hb">descansara</span> más. <span class="m">// The doctor recommended I rest more.</span><br>
+      <span class="hb">Quisiera</span> pedir la cuenta, por favor. <span class="m">// I would like the bill, please.</span><br><br>
+      <strong style="color:var(--t)">Past doubts and emotions:</strong><br>
+      No creía que <span class="hb">fuera</span> tan difícil. <span class="m">// I didn't think it would be so difficult.</span><br>
+      Me sorprendió que no <span class="hb">llamaran</span>. <span class="m">// It surprised me that they didn't call.</span><br><br>
+      <strong style="color:var(--t)">Complex si-clauses:</strong><br>
+      Si <span class="hb">viviera</span> en Madrid, iría al Prado todos los fines de semana. <span class="m">// If I lived in Madrid, I'd go to the Prado every weekend.</span><br>
+      Si no <span class="hb">hubiera</span> tráfico, <span class="hb">llegaría</span> en veinte minutos. <span class="m">// If there were no traffic, I'd arrive in twenty minutes.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico p">L</span> Futuro — legal / formal texts</h4>
+    <div class="ex p">
+      <strong style="color:var(--t)">Contract clauses (Spain / Latin America):</strong><br>
+      Si el arrendatario no <span class="hp">pagare</span> la renta... <span class="m">// If the tenant fails to pay rent...</span><br>
+      Cuando el plazo <span class="hp">venciere</span>, se renovará automáticamente. <span class="m">// When the term expires, it will renew automatically.</span><br><br>
+      <strong style="color:var(--t)">Constitutional and legislative language:</strong><br>
+      Toda persona que <span class="hp">solicitare</span> asilo tendrá derecho a... <span class="m">// Any person who requests asylum shall have the right to...</span><br>
+      El tribunal que <span class="hp">conociere</span> del asunto resolverá en 30 días. <span class="m">// The court handling the matter shall rule within 30 days.</span><br><br>
+      <strong style="color:var(--t)">Proverbs and refranes:</strong><br>
+      A donde <span class="hp">fueres</span>, haz lo que <span class="hp">vieres</span>. <span class="m">// When in Rome, do as the Romans do.</span><br>
+      Sea lo que <span class="hp">fuere</span>. <span class="m">// Be that as it may.</span><br>
+      El que <span class="hp">la hiciere</span>, que la <span class="hp">pagare</span>. <span class="m">// Let he who did it pay for it.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4><span class="ico t">T</span> The timeline — visualizing both tenses</h4>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-past">past</div>
+      <div class="tl-future" style="right:24px;top:26px">future</div>
+      <div class="tl-events">
+        <div class="tl-event">
+          <div class="tl-dot b"></div>
+          <div class="lbl b">Imperfecto trigger</div>
+          <div class="desc">Past main clause (quería, pidió...)</div>
+        </div>
+        <div class="tl-event">
+          <div class="tl-dot b"></div>
+          <div class="lbl b">Imperfecto result</div>
+          <div class="desc">Simultaneous or future action from past perspective</div>
+        </div>
+        <div class="tl-event">
+          <div class="tl-dot a"></div>
+          <div class="lbl a">NOW</div>
+          <div class="desc">Present / hypothetical (si + imperfecto)</div>
+        </div>
+        <div class="tl-event">
+          <div class="tl-dot p"></div>
+          <div class="lbl p">Futuro Subj.</div>
+          <div class="desc">Future contingency (legal: cuando/si + future)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="sec">
+  <div class="sh"><h2>Practice quiz</h2><p>Ten questions covering conjugation, usage, context identification, and the contrast between both tenses.</p></div>
+  <div class="sbar">Score: <span id="sc">0</span> / <span id="tot">0</span></div>
+  <div id="qbox"></div>
+</div>
+
+</div>
+
+<script>
+const verbs=[
+  {inf:'hablar',pret3p:'hablaron',stem:'habla-',
+   imp_ra:['hablara','hablaras','hablara','habláramos','hablarais','hablaran'],
+   imp_se:['hablase','hablases','hablase','hablásemos','hablaseis','hablasen'],
+   fut:['hablare','hablares','hablare','habláremos','hablareis','hablaren'],type:'AR'},
+  {inf:'comer',pret3p:'comieron',stem:'comie-',
+   imp_ra:['comiera','comieras','comiera','comiéramos','comierais','comieran'],
+   imp_se:['comiese','comieses','comiese','comiésemos','comieseis','comiesen'],
+   fut:['comiere','comieres','comiere','comiéremos','comiereis','comieren'],type:'ER'},
+  {inf:'vivir',pret3p:'vivieron',stem:'vivie-',
+   imp_ra:['viviera','vivieras','viviera','viviéramos','vivierais','vivieran'],
+   imp_se:['viviese','vivieses','viviese','viviésemos','vivieseis','viviesen'],
+   fut:['viviere','vivieres','viviere','viviéremos','viviereis','vivieren'],type:'IR'},
+  {inf:'ser/ir',pret3p:'fueron',stem:'fue-',
+   imp_ra:['fuera','fueras','fuera','fuéramos','fuerais','fueran'],
+   imp_se:['fuese','fueses','fuese','fuésemos','fueseis','fuesen'],
+   fut:['fuere','fueres','fuere','fuéremos','fuereis','fueren'],type:'IRR'},
+  {inf:'tener',pret3p:'tuvieron',stem:'tuvie-',
+   imp_ra:['tuviera','tuvieras','tuviera','tuviéramos','tuvierais','tuvieran'],
+   imp_se:['tuviese','tuvieses','tuviese','tuviésemos','tuvieseis','tuviesen'],
+   fut:['tuviere','tuvieres','tuviere','tuviéremos','tuviereis','tuvieren'],type:'IRR'},
+  {inf:'decir',pret3p:'dijeron',stem:'dije-',
+   imp_ra:['dijera','dijeras','dijera','dijéramos','dijerais','dijeran'],
+   imp_se:['dijese','dijeses','dijese','dijésemos','dijeseis','dijesen'],
+   fut:['dijere','dijeres','dijere','dijéremos','dijereis','dijeren'],type:'IRR'},
+];
+const pronouns=['yo','tú','él/ella','nosotros','vosotros','ellos'];
+let cv=0;
+function renderVerbs(){
+  document.getElementById('vbtns').innerHTML=verbs.map((v,i)=>`<button class="vbtn${i===cv?' on':''}" onclick="cv=${i};renderVerbs()">${v.inf}</button>`).join('');
+  const v=verbs[cv];
+  document.getElementById('ctbl').innerHTML=`
+<div style="margin-bottom:10px;font-size:.9rem;font-weight:700;color:var(--t)">${v.inf} <span style="font-weight:400;font-size:.78rem;color:var(--t3)">— ${v.type} · preterite ellos: </span><span style="color:var(--amber);font-weight:600;font-size:.82rem">${v.pret3p}</span> <span style="color:var(--t3);font-size:.78rem">→ stem: </span><span style="color:var(--amber);font-weight:600;font-size:.82rem">${v.stem}</span></div>
+<div class="ctable-wrap"><table class="ctable">
+<tr><th>Person</th><th style="color:var(--blue)">Imperfecto -ra</th><th style="color:var(--teal)">Imperfecto -se</th><th style="color:var(--purple)">Futuro -re</th></tr>
+${pronouns.map((p,i)=>`<tr><td class="pr">${p}</td><td class="fi">${v.imp_ra[i]}</td><td class="ft">${v.imp_se[i]}</td><td class="ff">${v.fut[i]}</td></tr>`).join('')}
+</table></div>`;
+}
+
+const qs=[
+  {q:'What is the preterite third-person plural (ellos) of <strong>tener</strong>, and what imperfecto subjunctive stem does it give?',sub:'Use the master stem-derivation rule.',ans:'tuvieron → stem: tuvie-',opts:['tuvieron → stem: tuvie-','tenieron → stem: tenie-','tuveron → stem: tuve-','teneron → stem: tene-'],exp:'"Tener" is irregular in the preterite: ellos tuvieron. Drop -ron: tuvie-. This gives all imperfecto subjunctive forms: tuviera, tuvieras, tuviera, tuviéramos, tuvierais, tuvieran. The same stem gives the futuro: tuviere, tuvieres...'},
+  {q:'Complete: <strong>"Si _____ (tener, yo) más tiempo, estudiaría más."</strong>',sub:'This is a hypothetical present condition — I don\'t have time right now.',ans:'tuviera / tuviese',opts:['tenga','tuviera / tuviese','tendría','tuviere'],exp:'Hypothetical present si-clauses use: si + imperfecto subjuntivo + conditional. "Si tuviera/tuviese tiempo, estudiaría más." The futuro (tuviere) is not used in si-clauses in modern Spanish. The conditional (tendría) goes in the result clause, not the si-clause.'},
+  {q:'In which register would you find <strong>"El que cometiere este delito..."</strong>?',sub:'Notice the form: cometiere — what tense is this?',ans:'Legal documents — futuro de subjuntivo',opts:['Everyday conversation — imperfecto subjuntivo','Legal documents — futuro de subjuntivo','Poetry — imperfecto subjuntivo','Children\'s stories — present subjunctive'],exp:'"Cometiere" is the futuro de subjuntivo (ellos cometieron → stem: comeie- → cometiere). This form is characteristic of Spanish legal texts, contracts, and official documents. In everyday speech it would be replaced by "cometa" (present subjunctive).'},
+  {q:'What is the difference between <strong>hablara</strong> and <strong>hablase</strong>?',sub:'Both are imperfecto de subjuntivo forms.',ans:'They are completely interchangeable — same tense, two equivalent endings',opts:['Hablara is past; hablase is present','They are completely interchangeable — same tense, two equivalent endings','Hablara is used in Spain; hablase in Latin America','Hablara is more formal than hablase'],exp:'The -ra and -se endings are both valid forms of the imperfecto de subjuntivo with no difference in meaning. Quería que hablara = Quería que hablase. The -ra form is more common in Latin America and everyday speech; -se is more common in Spain and literary writing.'},
+  {q:'Complete: <strong>"Me gustaría que tú _____ (venir) a la fiesta."</strong>',sub:'The main verb is gustaría (conditional). What follows?',ans:'vinieras / vinieses',opts:['vengas','vienes','vinieras / vinieses','vinieres'],exp:'"Me gustaría" is a conditional trigger. Conditional main verb → imperfecto de subjuntivo in the subordinate clause. "Venir" preterite: vinieron → stem: vinie- → vinieras. "Vengas" (present subjunctive) would require a present trigger like "me gusta que."'},
+  {q:'<strong>"Venga lo que viniere"</strong> — identify the tense and the context.',sub:'Look at "viniere" — what form is this?',ans:'Futuro de subjuntivo — a frozen proverb',opts:['Imperfecto de subjuntivo — everyday speech','Futuro de subjuntivo — a legal contract','Futuro de subjuntivo — a frozen proverb','Present de subjuntivo — a wish'],exp:'"Viniere" is the futuro de subjuntivo (vinieron → vinie- + -re = viniere). "Venga lo que viniere" is a classic Spanish proverb meaning "come what may." It is frozen in the archaic futuro form. Modern Spanish would not produce this tense in speech.'},
+  {q:'What is the modern spoken Spanish equivalent of <strong>"Cuando llegare, avísame"</strong>?',sub:'The futuro subjunctive in "when" clauses has a standard replacement.',ans:'Cuando llegues, avísame. (present subjunctive)',opts:['Cuando llegara, avísame. (imperfecto subj.)','Cuando llegues, avísame. (present subjunctive)','Cuando llegarás, avísame. (future indicative)','Cuando llegabas, avísame. (imperfecto indic.)'],exp:'"Cuando" + future event → present subjunctive in modern Spanish. "Cuando llegues" is the everyday form. The futuro subjuntivo "llegare" is archaic and only found in formal written texts. Note: "cuando" + indicative (llegabas) describes habitual past events, not future ones.'},
+  {q:'<strong>"Quisiera hablar con el director"</strong> — what function does the imperfecto subjunctivo serve here?',sub:'This is not a si-clause or a past WEIRDO trigger.',ans:'A polite request (softened alternative to quiero)',opts:['A past wish (I wanted to speak...)','A hypothetical condition','A polite request (softened alternative to quiero)','An indirect command'],exp:'"Quisiera" (imperfecto subjuntivo of querer, used alone) is a standalone polite request form. It is softer and more deferential than "quiero" (I want) and more commonly used in formal settings than the conditional "querría." It translates to "I would like."'},
+  {q:'Which sentence uses the WRONG tense?',sub:'Identify the sentence where the subjunctive tense does not match the context.',ans:'"Quería que vengas a la fiesta."',opts:['"Si tuviera dinero, viajaría."','"Quería que vengas a la fiesta."','"Era importante que llegaran a tiempo."','"Quisiera pedir la cuenta."'],exp:'"Quería que vengas" mixes a past trigger (quería) with a present subjunctive (vengas). The sequence of tenses requires: past trigger → imperfecto subjuntivo. Correct: "Quería que vinieras a la fiesta." The other sentences all follow correct sequence-of-tenses rules.'},
+  {q:'The nosotros form of <strong>hablar</strong> in imperfecto de subjuntivo (-ra) is:',sub:'Remember the accent rule for nosotros forms.',ans:'habláramos',opts:['hablaramos (no accent)','habláramos','hablásemos','hablaremos'],exp:'"Habláramos" — the nosotros form always carries a written accent on the stressed vowel before the ending: hablá-ramos. Without the accent it would be ambiguous or mis-stressed. "Hablásemos" is the -se form (also correct but different ending). "Hablaremos" is future indicative (we will speak).'},
+];
+let answered=new Array(qs.length).fill(null);
+let score=0;
+function buildQ(){
+  document.getElementById('tot').textContent=qs.length;
+  document.getElementById('qbox').innerHTML=qs.map((q,i)=>`
+<div class="qcard"><div class="qnum">Question ${i+1} of ${qs.length}</div>
+<div class="qq">${q.q}</div><div class="qsub">${q.sub}</div>
+<div class="qopts">${q.opts.map((o,j)=>`<button class="qo" id="qo-${i}-${j}" onclick="ans(${i},${j})">${o}</button>`).join('')}</div>
+<div class="qfb" id="qf-${i}"></div></div>`).join('');
+}
+function ans(qi,oi){
+  if(answered[qi]!==null)return;
+  const correct=qs[qi].opts[oi]===qs[qi].ans;
+  answered[qi]=correct;
+  const fb=document.getElementById(`qf-${qi}`);
+  document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach(b=>b.disabled=true);
+  document.getElementById(`qo-${qi}-${oi}`).classList.add(correct?'ok':'no');
+  if(correct){score++;fb.className='qfb show ok';fb.textContent='Correct! '+qs[qi].exp;}
+  else{fb.className='qfb show no';fb.textContent='Not quite. '+qs[qi].exp;qs[qi].opts.forEach((o,j)=>{if(o===qs[qi].ans)document.getElementById(`qo-${qi}-${j}`).classList.add('ok');});}
+  document.getElementById('sc').textContent=score;
+}
+document.getElementById('nav').addEventListener('click',e=>{
+  const tab=e.target.closest('.ntab');if(!tab)return;
+  const sec=tab.dataset.sec;
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  tab.classList.add('active');document.getElementById(sec).classList.add('on');
+  if(sec==='quiz')buildQ();
+  if(sec==='conjugation')renderVerbs();
+});
+renderVerbs();
+</script>
